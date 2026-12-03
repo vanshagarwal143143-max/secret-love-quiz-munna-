@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Love Quiz, Big I Love You Letter & Open When Box ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Poppins', sans-serif;
+            padding: 18px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: #fff9fb;
+            width: 100%;
+            max-width: 410px;
+            border-radius: 22px;
+            padding: 25px 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+            border: 2px solid #ffb3c1;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffe5ec;
+            color: #c9184a;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #c9184a;
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffe5ec;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, #ff4d6d, #c9184a);
+            transition: width 0.4s ease;
+        }
+
+        .question-text {
+            color: #2b2d42;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .option-btn {
+            background: #fff;
+            border: 2px solid #ffc2d1;
+            color: #333;
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .option-btn:hover {
+            background: #ffe5ec;
+            border-color: #ff4d6d;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            min-height: 24px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #c9184a;
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* Unlock Screen After 5/5 */
+        .unlock-section {
+            display: none;
+            animation: fadeIn 0.7s ease;
+        }
+
+        .primary-btn {
+            margin-top: 12px;
+            width: 100%;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: #fff;
+            border: none;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(201, 24, 74, 0.3);
+            transition: transform 0.25s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            margin-top: 10px;
+            width: 100%;
+            background: #ffe5ec;
+            color: #c9184a;
+            border: 2px solid #ff758f;
+            padding: 13px 18px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .secondary-btn:hover {
+            background: #ffd6e0;
+        }
+
+        /* Big I Love You Letter Screen */
+        .big-letter-box {
+            display: none;
+            animation: fadeIn 0.8s ease;
+            text-align: center;
+        }
+
+        .big-ily-banner {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.1rem;
+            line-height: 1.05;
+            color: #c9184a;
+            text-shadow: 0 4px 12px rgba(255, 77, 109, 0.25);
+            margin: 8px 0 4px;
+        }
+
+        .big-ily-sub {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ff4d6d;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .big-letter-paper {
+            background: #fff0f3;
+            border: 2px solid #ff8fa3;
+            border-radius: 18px;
+            padding: 18px 15px;
+            color: #3d3d3d;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            text-align: left;
+            box-shadow: inset 0 0 15px rgba(255, 179, 193, 0.35);
+        }
+
+        .big-letter-paper p {
+            margin-bottom: 11px;
+        }
+
+        .big-ily-highlight {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #c9184a;
+            margin: 12px 0;
+            padding: 10px;
+            background: #ffe5ec;
+            border-radius: 12px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            color: #c9184a;
+            font-size: 1.7rem;
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        /* Open When Letterbox */
+        .open-when-box {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .letterbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .env-card {
+            background: #fff0f3;
+            border: 2px solid #ff8fa3;
+            border-radius: 15px;
+            padding: 14px 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .env-card:hover {
+            background: #ffe5ec;
+            border-color: #c9184a;
+            transform: translateY(-2px);
+        }
+
+        .env-card.active {
+            background: #ff4d6d;
+            border-color: #c9184a;
+            color: #fff;
+        }
+
+        .env-icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .env-title {
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .note-viewer {
+            margin-top: 16px;
+            background: #fff0f3;
+            border: 2px dashed #ff4d6d;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: left;
+            min-height: 140px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .note-viewer h3 {
+            color: #c9184a;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .note-viewer p {
+            color: #3f3f3f;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .small-btn {
+            flex: 1;
+            background: transparent;
+            border: 1.5px solid #ff4d6d;
+            color: #c9184a;
+            padding: 9px 12px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .small-btn:hover {
+            background: #ffe5ec;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.45); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="quizCard">
+        <!-- 1. Quiz Section -->
+        <div id="quizSection">
+            <div class="badge" id="qCounter">सवाल 1 / 5</div>
+            <h1>Secret Love Quiz 💌</h1>
+            <p class="subtitle">सारे सही जवाब दो और मेरा बड़ा सा I Love You लेटर व Open When बॉक्स अनलॉक करो!</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsBox"></div>
+            <div class="feedback" id="feedbackText"></div>
+        </div>
+
+        <!-- 2. Unlock Hub After 5/5 -->
+        <div class="unlock-section" id="unlockSection">
+            <div class="badge">5 / 5 Quiz Complete 🎉</div>
+            <h1>बधाई हो, बाबू! 💖</h1>
+            <p class="subtitle">
+                तुमने सारे सवाल बिल्कुल सही जवाब दिए हैं। अब अपना सरप्राइज़ चुनो:
+            </p>
+            <button class="primary-btn" onclick="openScreen('bigLetterSection')">
+                💌 बड़ा सा I Love You लेटर खोलो ❤️
+            </button>
+            <button class="secondary-btn" onclick="openScreen('openWhenSection')">
+                📬 Open When Letterbox खोलो
+            </button>
+        </div>
+
+        <!-- 3. Big I Love You Letter -->
+        <div class="big-letter-box" id="bigLetterSection">
+            <div class="badge">Special Letter For You 💕</div>
+            <div class="big-ily-banner">I LOVE YOU</div>
+            <div class="big-ily-sub">BABU LOVE ❤️💖🌹</div>
+
+            <div class="big-letter-paper">
+                <p><strong>मेरी जान,</strong></p>
+                <p>
+                    सच्ची कहूं तो जब से तुम मेरी ज़िंदगी में आई हो, हर दिन की शुरुआत और हर रात का अंत बस तुम्हारे ख्यालों से होता है।
+                </p>
+                <p>
+                    चाहे स्कूल में तुम्हें दूर से देखना हो या रात को 9 बजे तक तुम्हारी मीठी आवाज़ सुनना—तुम्हारे साथ हर छोटा पल भी मेरे लिए सबसे खास बन जाता है। नवंबर में हमारे 6 महीने पूरे हुए, और हर गुज़रते दिन के साथ मेरा प्यार तुम्हारे लिए और गहरा होता जा रहा है।
+                </p>
+                <p>
+                    तुम मेरी खुशी, मेरी ताकत और मेरी सबसे प्यारी आदत हो। मैं हमेशा तुम्हारे साथ हूं—हर मुस्कान में, हर खामोशी में, हर दिन।
+                </p>
+
+                <div class="big-ily-highlight">
+                    ❤️ I LOVE YOU SO MUCH ❤️
+                </div>
+
+                <div class="signature">Forever Yours, Vansh 💕</div>
+            </div>
+
+            <button class="secondary-btn" onclick="openScreen('openWhenSection')">
+                📬 अब Open When Letterbox देखो
+            </button>
+            <div class="nav-row">
+                <button class="small-btn" onclick="openScreen('unlockSection')">⬅ वापस</button>
+                <button class="small-btn" onclick="replayQuiz()">क्विज़ दोबारा खेलो 🔄</button>
+            </div>
+        </div>
+
+        <!-- 4. Open When Letterbox -->
+        <div class="open-when-box" id="openWhenSection">
+            <div class="badge">Open When Letterbox 📬</div>
+            <h1>जब भी मन करे, खोल लेना 💕</h1>
+            <p class="subtitle">किसी भी लिफाफे पर टच करो और अंदर की चिट्ठी पढ़ो:</p>
+
+            <div class="letterbox-grid">
+                <div class="env-card" id="env-miss" onclick="showOpenWhenNote('miss')">
+                    <div class="env-icon">🥺</div>
+                    <div class="env-title">Open When<br>मेरी याद आए</div>
+                </div>
+                <div class="env-card" id="env-sad" onclick="showOpenWhenNote('sad')">
+                    <div class="env-icon">🌧️</div>
+                    <div class="env-title">Open When<br>मन उदास हो</div>
+                </div>
+                <div class="env-card" id="env-angry" onclick="showOpenWhenNote('angry')">
+                    <div class="env-icon">😤</div>
+                    <div class="env-title">Open When<br>मुझ पर गुस्सा आए</div>
+                </div>
+                <div class="env-card" id="env-night" onclick="showOpenWhenNote('night')">
+                    <div class="env-icon">🌙</div>
+                    <div class="env-title">Open When<br>रात को 9 बजे बात हो</div>
+                </div>
+            </div>
+
+            <div class="note-viewer" id="noteViewer">
+                <h3 id="noteTitle"></h3>
+                <p id="noteBody"></p>
+            </div>
+
+            <button class="primary-btn" onclick="openScreen('bigLetterSection')">
+                💌 बड़ा I Love You लेटर देखो
+            </button>
+            <div class="nav-row">
+                <button class="small-btn" onclick="openScreen('unlockSection')">⬅ वापस</button>
+                <button class="small-btn" onclick="replayQuiz()">क्विज़ दोबारा खेलो 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "1. हमारे रिश्ते को नवंबर 2026 में कितने महीने पूरे हुए थे?",
+                options: ["3 महीने", "6 महीने ❤️", "1 साल"],
+                correct: 1,
+                wrongMsg: "अरे बाबू! 16 नवंबर याद करो 😉 फिर से ट्राई करो!"
+            },
+            {
+                question: "2. मेरे पूरे दिन का सबसे पसंदीदा समय कौन-सा होता है?",
+                options: ["सुबह जल्दी उठना", "रात को 9 बजे तक तुमसे बात करना 📞", "होमवर्क करना"],
+                correct: 1,
+                wrongMsg: "ना बाबा! तुम्हारी आवाज़ सुने बिना दिन पूरा कहाँ होता है 😘"
+            },
+            {
+                question: "3. स्कूल में मेरी नज़रें सबसे पहले किसे ढूंढती हैं?",
+                options: ["टीचर को", "सिर्फ तुम्हें, मेरी जान 👀❤️", "दोस्तों को"],
+                correct: 1,
+                wrongMsg: "गलत जवाब! मेरी नज़रें तो सिर्फ तुम पर टिकती हैं 💕"
+            },
+            {
+                question: "4. जब तुम थोड़ा गुस्सा होती हो, तो सबसे क्यूट क्या लगता है?",
+                options: ["तुम्हारा प्यारा सा चेहरा और मनाने का इंतज़ार 🥺", "कुछ नहीं", "फोन रखना"],
+                correct: 0,
+                wrongMsg: "अरे नहीं! गुस्से में भी तुम बहुत क्यूट लगती हो बाबू ❤️"
+            },
+            {
+                question: "5. आखिरी सवाल: वंश की पूरी दुनिया कौन है?",
+                options: ["सिर्फ और सिर्फ बाबू (Bhawana) 💖", "क्रिकेट", "मोबाइल"],
+                correct: 0,
+                wrongMsg: "ये तो सबसे आसान है! सही बटन दबाओ मेरी जान 😘"
+            }
+        ];
+
+        const openWhenNotes = {
+            miss: {
+                title: "जब मेरी याद आए 🥺❤️",
+                body: "आँखें बंद करो और एक गहरी साँस लो—मैं हमेशा तुम्हारे साथ हूं। चाहे बीच में दूरी हो या समय, मेरा दिल सिर्फ तुम्हारे पास रहता है। स्कूल हो या घर, तुम हमेशा मेरे ख्यालों में सबसे ऊपर रहती हो, बाबू।"
+            },
+            sad: {
+                title: "जब मन उदास हो 🌧️💖",
+                body: "उदास मत हुआ करो मेरी जान, तुम्हारी मुस्कान से ही मेरी दुनिया रोशन रहती है। कोई भी बात परेशान कर रही हो तो अकेले मत सहना—वंश हमेशा तुम्हारे साथ खड़ा है। एक प्यारी सी स्माइल दो, सब ठीक हो जाएगा! 💕"
+            },
+            angry: {
+                title: "जब मुझ पर गुस्सा आए 😤😘",
+                body: "मान गया कि शायद मुझसे कोई गलती हो गई होगी, पर प्लीज़ ज़्यादा देर नाराज़ मत रहना! तुम्हारा गुस्सा भी मुझे क्यूट लगता है, पर तुम्हारी हँसी सबसे ज़रूरी है। एक छोटा सा मैसेज करो, मैं तुरंत मना लूंगा ❤️"
+            },
+            night: {
+                title: "जब रात को 9 बजे बात हो 🌙📞",
+                body: "पूरे दिन की थकान और भागदौड़ के बाद रात को 9 बजे तुमसे बात होना मेरे लिए सबसे सुकून भरा पल होता है। तुम्हारी आवाज़ सुनते ही सारा दिन सफल लगता है। Good night मेरी जान, खूब प्यारे सपने देखना! ✨❤️"
+            }
+        };
+
+        let currentQ = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQ];
+            document.getElementById("qCounter").innerText = `सवाल ${currentQ + 1} / ${quizData.length}`;
+            document.getElementById("progressFill").style.width = `${((currentQ + 1) / quizData.length) * 100}%`;
+            document.getElementById("questionText").innerText = q.question;
+            document.getElementById("feedbackText").innerText = "";
+
+            const optionsBox = document.getElementById("optionsBox");
+            optionsBox.innerHTML = "";
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = quizData[currentQ];
+            const card = document.getElementById("quizCard");
+            const feedback = document.getElementById("feedbackText");
+
+            if (selectedIndex === q.correct) {
+                feedback.style.color = "#2b9348";
+                feedback.innerText = "बिल्कुल सही जवाब! 💖";
+                burstHearts(6);
+
+                setTimeout(() => {
+                    currentQ++;
+                    if (currentQ < quizData.length) {
+                        loadQuestion();
+                    } else {
+                        openScreen("unlockSection");
+                        burstHearts(12);
+                    }
+                }, 650);
+            } else {
+                feedback.style.color = "#c9184a";
+                feedback.innerText = q.wrongMsg;
+                card.classList.remove("shake");
+                void card.offsetWidth;
+                card.classList.add("shake");
+            }
+        }
+
+        function openScreen(screenId) {
+            const screens = ["quizSection", "unlockSection", "bigLetterSection", "openWhenSection"];
+            screens.forEach(id => {
+                document.getElementById(id).style.display = (id === screenId) ? "block" : "none";
+            });
+
+            if (screenId === "bigLetterSection") {
+                burstHearts(18);
+            }
+        }
+
+        function showOpenWhenNote(key) {
+            const note = openWhenNotes[key];
+            const viewer = document.getElementById("noteViewer");
+            document.getElementById("noteTitle").innerText = note.title;
+            document.getElementById("noteBody").innerText = note.body;
+            viewer.style.display = "block";
+
+            document.querySelectorAll(".env-card").forEach(card => card.classList.remove("active"));
+            document.getElementById("env-" + key).classList.add("active");
+            burstHearts(6);
+        }
+
+        function replayQuiz() {
+            currentQ = 0;
+            document.getElementById("noteViewer").style.display = "none";
+            document.querySelectorAll(".env-card").forEach(card => card.classList.remove("active"));
+            openScreen("quizSection");
+            loadQuestion();
+        }
+
+        function burstHearts(count) {
+            const emojis = ['❤️', '💖', '💕', '💗', '🌹'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement("div");
+                heart.className = "floating-heart";
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4500);
+            }
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
